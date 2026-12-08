@@ -1,0 +1,19 @@
+# Managed by suil, module `catpaw`, on {{ config.suil.node }}.
+# Local edits are lost on the next run.
+[Unit]
+Description=catpaw event monitor
+Documentation=https://github.com/cprobe/catpaw
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory={{ config.install_dir }}
+ExecStart={{ config.binary }} -configs {{ config.conf_dir }} run
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

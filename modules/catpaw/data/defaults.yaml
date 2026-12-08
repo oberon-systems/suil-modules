@@ -1,0 +1,72 @@
+---
+# Bottom layer: catpaw v0.24.0 with the probes every host gets and no notifier.
+# Where events go is site data; a plugin set to null is removed.
+catpaw:
+  version: v0.24.0
+  sha256:  33e3244d80f05b77193abe79828a12ce99a9dd6a5d2bd13337d805dfca980b9c
+
+  manage_service: true
+
+  # conf.d belongs to the module: a file or a p.* no layer declares is removed.
+  purge: true
+
+  interval:  30s
+  log_level: info
+
+  # catpaw fills both in itself.
+  labels:
+    from_hostname: ${HOSTNAME}
+    from_hostip:   ${IP}
+
+  notify:
+    console:
+      enabled: false
+
+  plugins:
+    cpu:
+      instances:
+        - load_average:
+            warn_ge:     3.0
+            critical_ge: 5.0
+          alerting:
+            for_duration:    120s
+            repeat_interval: 5m
+            repeat_number:   3
+
+    mem:
+      instances:
+        - memory_usage:
+            warn_ge:     85.0
+            critical_ge: 90.0
+          swap_usage:
+            warn_ge:     10.0
+            critical_ge: 30.0
+          alerting:
+            for_duration:    60s
+            repeat_interval: 5m
+            repeat_number:   3
+
+    disk:
+      instances:
+        - ignore_mount_points: [/dev*, /run*, /sys*, /proc*, /snap*]
+          ignore_fs_types:     [tmpfs, devtmpfs, squashfs, overlay]
+          space_usage:
+            warn_ge:     85.0
+            critical_ge: 95.0
+          inode_usage:
+            warn_ge:     90.0
+            critical_ge: 99.0
+          alerting:
+            for_duration:    0
+            repeat_interval: 5m
+            repeat_number:   3
+
+    systemd:
+      instances:
+        - units: [sshd]
+          state:
+            severity: Critical
+          alerting:
+            for_duration:    0
+            repeat_interval: 5m
+            repeat_number:   3

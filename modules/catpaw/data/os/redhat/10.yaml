@@ -1,0 +1,4 @@
+---
+catpaw:
+  # {version} is the release tag, v0.24.0.
+  asset: catpaw-{version}-linux-amd64.tar.gz

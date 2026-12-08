@@ -5,6 +5,7 @@ repos:
       - amneziawg
       - awg-keeper
       - base
+      - catpaw
       - docker
       - hostname
       - nftables
