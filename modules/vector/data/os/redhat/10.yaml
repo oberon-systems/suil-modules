@@ -1,0 +1,12 @@
+---
+vector:
+  package:    vector
+  service:    vector
+  # The account and group the package's scriptlet creates and the unit runs as.
+  user:       vector
+  group:      vector
+  binary:     /usr/bin/vector
+  config_dir: /etc/vector
+  # The unit's EnvironmentFile; the package ships it as a %config file.
+  env_file:   /etc/default/vector
+  unit_dir:   /etc/systemd/system

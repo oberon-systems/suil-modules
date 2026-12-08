@@ -1,0 +1,22 @@
+---
+# Bottom layer: vector with its API on loopback and the service limits of the
+# puppet module. Every source, transform and sink is site data.
+vector:
+  ensure:         present
+  manage_service: true
+
+  # /etc/vector belongs to the module: a file no layer declares is removed.
+  purge: true
+
+  cpu_quota:  5%
+  max_memory: 2G
+
+  log_level:   error
+  api_address: 127.0.0.1:8686
+  data_dir:    /var/lib/vector
+
+  env:        {}
+  secrets:    {}
+  sources:    {}
+  transforms: {}
+  sinks:      {}
