@@ -1,0 +1,7 @@
+---
+# Bottom layer: the file and no keys. Every key is site data; layers merge by
+# key, and null drops one a lower layer set.
+sysctl:
+  # After 90-docker.conf and 90-amneziawg.conf, before 99-sysctl.conf.
+  file:   /etc/sysctl.d/95-suil.conf
+  params: {}
